@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ar-museum-guide
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@armuseum.local
+      - key: ADMIN_PASSWORD
+        sync: false
